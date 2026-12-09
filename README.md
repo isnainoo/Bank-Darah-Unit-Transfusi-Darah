@@ -4,7 +4,7 @@ Aplikasi manajemen donor darah, ketersediaan stok laboratorium, serta distribusi
 
 ---
 
-## ✨ Fitur Utama & Pembagian Role
+## Fitur Utama & Pembagian Role
 
 Sistem ini memiliki **5 Role** dengan hak akses dan alur kerja yang saling terintegrasi:
 
@@ -29,17 +29,8 @@ Sistem ini memiliki **5 Role** dengan hak akses dan alur kerja yang saling terin
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
 - **Frontend:** React.js (Vite), Tailwind CSS, React Router DOM, Axios, Lucide Icons
 - **Backend:** Node.js, Express.js, MySQL2, JSON Web Token (JWT), Bcrypt.js, Nodemailer
 - **Database:** MySQL
-
----
-
-## 🚀 Cara Menjalankan Proyek (Lokal)
-
-### 1. Clone Repositori
-```bash
-git clone [https://github.com/username-kamu/bank-darah-pmi.git](https://github.com/username-kamu/bank-darah-pmi.git)
-cd bank-darah-pmi
