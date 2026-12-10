@@ -2,7 +2,6 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 
-// 1. Register Khusus Pendonor (Publik)
 exports.registerDonor = async (req, res) => {
   const { nama, email, password, golongan_darah, no_hp } = req.body;
   try {
@@ -23,7 +22,6 @@ exports.registerDonor = async (req, res) => {
   }
 };
 
-// 2. Login Universal (Untuk 5 Role)
 exports.login = async (req, res) => {
   const { email, password } = req.body;
   try {
@@ -61,7 +59,6 @@ exports.login = async (req, res) => {
   }
 };
 
-// 3. Super Admin: Tambah Akun Role Apapun (Admin UTD, Admin Lab, RS, Super Admin)
 exports.createUserBySuperAdmin = async (req, res) => {
   const { nama, email, password, role, golongan_darah, nama_instansi, no_hp } = req.body;
   try {
@@ -82,7 +79,6 @@ exports.createUserBySuperAdmin = async (req, res) => {
   }
 };
 
-// 4. Super Admin: Lihat Semua User & Ubah Role
 exports.getAllUsers = async (req, res) => {
   try {
     const [users] = await db.query(

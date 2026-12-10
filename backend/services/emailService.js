@@ -18,13 +18,13 @@ const sendDonorApprovalEmail = async ({ toEmail, namaPendonor, golonganDarah, ta
   });
 
   const mailOptions = {
-    from: `"Bank Darah PMI (UTD)" <${process.env.EMAIL_USER}>`,
+    from: `"DarahMU" <${process.env.EMAIL_USER}>`,
     to: toEmail,
     subject: 'Konfirmasi Jadwal & Syarat Donor Darah - UTD PMI',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden;">
         <div style="background-color: #dc2626; color: white; padding: 20px; text-align: center;">
-          <h2 style="margin: 0;">Bank Darah PMI (UTD)</h2>
+          <h2 style="margin: 0;">DarahMU</h2>
           <p style="margin: 5px 0 0; font-size: 14px;">Setetes darah Anda, harapan baru bagi sesama</p>
         </div>
         

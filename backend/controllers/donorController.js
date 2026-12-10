@@ -127,7 +127,6 @@ exports.processBloodByLab = async (req, res) => {
       [finalStatus, catatanLab, donor_request_id]
     );
 
-    // Jika Lolos uji saring, tambahkan stok darah di tabel blood_stocks
     if (hasil_uji_saring === 'Lolos') {
       await conn.query(
         'UPDATE blood_stocks SET jumlah_kantong = jumlah_kantong + ? WHERE golongan_darah = ?',

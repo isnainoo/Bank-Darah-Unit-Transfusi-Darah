@@ -1,6 +1,5 @@
 const db = require('../config/db');
 
-// 1. Publik / Semua Role: Cek Ketersediaan 8 Golongan Darah
 exports.getBloodStocks = async (req, res) => {
   try {
     const [stocks] = await db.query('SELECT * FROM blood_stocks ORDER BY id ASC');
@@ -10,13 +9,11 @@ exports.getBloodStocks = async (req, res) => {
   }
 };
 
-// 2. Mitra RS: Ajukan Pengambilan Darah ke PMI
 exports.createHospitalRequest = async (req, res) => {
   const { golongan_darah, jumlah_kantong, tanggal_pengambilan, keterangan_pasien } = req.body;
   const hospital_id = req.user.id;
 
   try {
-    // Buat kode unik otomatis seperti #REQ-025
     const [countRows] = await db.query('SELECT COUNT(*) AS total FROM hospital_requests');
     const nextNum = String(countRows[0].total + 1).padStart(3, '0');
     const kode_request = `#REQ-${nextNum}`;
@@ -32,7 +29,6 @@ exports.createHospitalRequest = async (req, res) => {
   }
 };
 
-// 3. Mitra RS: Lihat Riwayat Permintaan RS Sendiri
 exports.getMyHospitalRequests = async (req, res) => {
   try {
     const [rows] = await db.query(
@@ -45,7 +41,6 @@ exports.getMyHospitalRequests = async (req, res) => {
   }
 };
 
-// 4. Admin UTD: Lihat Semua Permintaan Masuk dari RS
 exports.getAllHospitalRequests = async (req, res) => {
   try {
     const [rows] = await db.query(`
@@ -60,10 +55,9 @@ exports.getAllHospitalRequests = async (req, res) => {
   }
 };
 
-// 5. Admin UTD: Proses Permintaan RS & Kurangi Stok Otomatis
 exports.updateHospitalRequestStatus = async (req, res) => {
   const { id } = req.params;
-  const { status, keterangan_pmi } = req.body; // 'Siap Diambil', 'Selesai', atau 'Ditolak'
+  const { status, keterangan_pmi } = req.body; 
 
   const conn = await db.getConnection();
   try {
@@ -74,7 +68,6 @@ exports.updateHospitalRequestStatus = async (req, res) => {
 
     const hospReq = reqRows[0];
 
-    // Jika disetujui (Siap Diambil) dari status sebelumnya 'Diproses', kurangi stok darah
     if (status === 'Siap Diambil' && hospReq.status === 'Diproses') {
       const [stockRows] = await conn.query(
         'SELECT jumlah_kantong FROM blood_stocks WHERE golongan_darah = ?',
