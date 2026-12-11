@@ -45,6 +45,49 @@ exports.getAllDonorRequests = async (req, res) => {
   }
 };
 
+// 3b. Admin UTD: Lihat Daftar Semua Pendonor beserta Riwayat Terakhir Donor
+exports.getAllDonorsForUTD = async (req, res) => {
+  try {
+    const [rows] = await db.query(`
+      SELECT 
+        u.id,
+        u.nama,
+        u.email,
+        u.no_hp,
+        u.golongan_darah,
+        u.created_at,
+        (
+          SELECT dr.tanggal_donor
+          FROM donor_requests dr
+          WHERE dr.donor_id = u.id
+            AND dr.status IN ('Selesai_Lab', 'Disetujui_UTD')
+          ORDER BY dr.tanggal_donor DESC, dr.id DESC
+          LIMIT 1
+        ) AS terakhir_donor,
+        (
+          SELECT dr.status
+          FROM donor_requests dr
+          WHERE dr.donor_id = u.id
+            AND dr.status IN ('Selesai_Lab', 'Disetujui_UTD')
+          ORDER BY dr.tanggal_donor DESC, dr.id DESC
+          LIMIT 1
+        ) AS status_terakhir_donor,
+        (
+          SELECT COUNT(*)
+          FROM donor_requests dr
+          WHERE dr.donor_id = u.id
+            AND dr.status = 'Selesai_Lab'
+        ) AS total_donor_selesai
+      FROM users u
+      WHERE u.role = 'pendonor'
+      ORDER BY u.nama ASC
+    `);
+    res.json(rows);
+  } catch (error) {
+    res.status(500).json({ message: 'Gagal memuat daftar pendonor', error: error.message });
+  }
+};
+
 // 4. Admin UTD: Setujui / Tolak Pengajuan + Kirim Gmail Otomatis
 exports.verifyDonorByUTD = async (req, res) => {
   const { id } = req.params;
@@ -141,5 +184,27 @@ exports.processBloodByLab = async (req, res) => {
     res.status(400).json({ message: error.message });
   } finally {
     conn.release();
+  }
+};
+
+// 6. Admin Lab: Lihat Riwayat Uji Saring Darah
+exports.getLabHistory = async (req, res) => {
+  try {
+    const [rows] = await db.query(`
+      SELECT 
+        lr.*,
+        dr.tanggal_donor,
+        u.nama AS nama_donor,
+        u.email AS email_donor,
+        petugas.nama AS nama_petugas_lab
+      FROM lab_records lr
+      JOIN donor_requests dr ON lr.donor_request_id = dr.id
+      JOIN users u ON dr.donor_id = u.id
+      LEFT JOIN users petugas ON lr.admin_lab_id = petugas.id
+      ORDER BY lr.id DESC
+    `);
+    res.json(rows);
+  } catch (error) {
+    res.status(500).json({ message: 'Gagal memuat riwayat uji saring lab', error: error.message });
   }
 };

@@ -16,6 +16,7 @@ router.post('/donor/request', verifyToken, authorizeRoles('pendonor', 'super_adm
 router.get('/donor/history', verifyToken, authorizeRoles('pendonor', 'super_admin'), donorCtrl.getMyDonorHistory);
 
 // --- ROLE: ADMIN UTD ---
+router.get('/utd/donors', verifyToken, authorizeRoles('admin_utd', 'super_admin'), donorCtrl.getAllDonorsForUTD);
 router.get('/utd/donor-requests', verifyToken, authorizeRoles('admin_utd', 'admin_lab', 'super_admin'), donorCtrl.getAllDonorRequests);
 router.put('/utd/donor-requests/:id', verifyToken, authorizeRoles('admin_utd', 'super_admin'), donorCtrl.verifyDonorByUTD);
 router.get('/utd/hospital-requests', verifyToken, authorizeRoles('admin_utd', 'super_admin'), bloodHospCtrl.getAllHospitalRequests);
@@ -23,6 +24,7 @@ router.put('/utd/hospital-requests/:id', verifyToken, authorizeRoles('admin_utd'
 
 // --- ROLE: ADMIN LAB ---
 router.post('/lab/process-blood', verifyToken, authorizeRoles('admin_lab', 'super_admin'), donorCtrl.processBloodByLab);
+router.get('/lab/history', verifyToken, authorizeRoles('admin_lab', 'admin_utd', 'super_admin'), donorCtrl.getLabHistory);
 
 // --- ROLE: MITRA RUMAH SAKIT ---
 router.post('/hospital/request', verifyToken, authorizeRoles('rumah_sakit', 'super_admin'), bloodHospCtrl.createHospitalRequest);

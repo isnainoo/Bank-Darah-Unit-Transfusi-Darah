@@ -44,7 +44,7 @@ exports.getMyHospitalRequests = async (req, res) => {
 exports.getAllHospitalRequests = async (req, res) => {
   try {
     const [rows] = await db.query(`
-      SELECT hr.*, u.nama_instansi AS nama_rs, u.nama AS pic_rs 
+      SELECT hr.*, u.nama_instansi AS nama_rs, u.nama AS pic_rs, u.no_hp AS no_hp_rs 
       FROM hospital_requests hr
       JOIN users u ON hr.hospital_id = u.id
       ORDER BY hr.created_at DESC
