@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
+import { getRoleRoute } from '../utils/roleConfig';
 import { Droplet } from 'lucide-react';
 
 export default function AuthPage() {
@@ -22,14 +23,7 @@ export default function AuthPage() {
   const navigate = useNavigate();
 
   const redirectByRole = (role) => {
-    const routes = {
-      pendonor: '/donor',
-      admin_utd: '/admin-utd',
-      admin_lab: '/admin-lab',
-      rumah_sakit: '/hospital',
-      super_admin: '/super-admin',
-    };
-    navigate(routes[role] || '/');
+    navigate(getRoleRoute(role));
   };
 
   const handleSubmit = async (e) => {

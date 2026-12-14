@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, LayoutDashboard, User } from 'lucide-react';
 import api from '../api/axios';
 import Navbar from '../components/Navbar';
+import { useAuth } from '../context/AuthContext';
+import { getRoleConfig, getRoleDisplayLabel } from '../utils/roleConfig';
 
 export default function LandingPage() {
+  const { user } = useAuth();
+  const roleConfig = user ? getRoleConfig(user.role) : null;
+  const roleLabel = getRoleDisplayLabel(user);
   const [stocks, setStocks] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -41,6 +47,41 @@ export default function LandingPage() {
           <p className="text-gray-600 max-w-xl text-base leading-relaxed mb-8">
             Pantau ketersediaan darah secara langsung dari database UTD PMI dan ambil bagian dalam menyelamatkan nyawa.
           </p>
+
+          {/* Tombol Akses Cepat User Khusus Saat Sudah Login */}
+          {user && roleConfig && (
+            <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 shadow-2xs">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                  <User className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-bold text-gray-900">
+                      Selamat datang kembali, {user.nama}
+                    </p>
+                    <span
+                      className={`px-2 py-0.5 rounded-md border text-[11px] font-semibold ${roleConfig.badgeClass}`}
+                    >
+                      {roleLabel}
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    Lanjutkan aktivitas Anda langsung dari halaman {roleConfig.dashboardTitle}.
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                to={roleConfig.route}
+                className="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-xs shadow-red-600/20 transition shrink-0"
+              >
+                <LayoutDashboard className="w-4 h-4" />
+                <span>Buka {roleConfig.dashboardTitle}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          )}
 
           {/* Alert Banner Stok Menipis */}
           {!loading && lowStocks.length > 0 && (
@@ -116,18 +157,41 @@ export default function LandingPage() {
           </div>
 
           <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="text-lg font-bold text-gray-900">Jadilah alasan seseorang kembali tersenyum.</h3>
-              <p className="text-sm text-gray-500 mt-1">
-                Daftarkan diri Anda sebagai donor. Satu langkah kecil, dampak yang besar.
-              </p>
-            </div>
-            <Link
-              to="/login?mode=register"
-              className="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-5 py-3 rounded-xl transition shrink-0"
-            >
-              Daftar Jadi Donor
-            </Link>
+            {user && roleConfig ? (
+              <>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    Akses cepat ke {roleConfig.dashboardTitle}
+                  </h3>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Anda masuk sebagai <span className="font-semibold text-gray-700">{user.nama}</span> ({roleLabel}). Kelola layanan Anda sekarang.
+                  </p>
+                </div>
+                <Link
+                  to={roleConfig.route}
+                  className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-5 py-3 rounded-xl transition shrink-0"
+                >
+                  <LayoutDashboard className="w-4 h-4" />
+                  <span>Buka {roleConfig.dashboardTitle}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </>
+            ) : (
+              <>
+                <div>
+                  <h3 className="text-lg font-bold text-gray-900">Jadilah alasan seseorang kembali tersenyum.</h3>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Daftarkan diri Anda sebagai donor. Satu langkah kecil, dampak yang besar.
+                  </p>
+                </div>
+                <Link
+                  to="/login?mode=register"
+                  className="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-5 py-3 rounded-xl transition shrink-0"
+                >
+                  Daftar Jadi Donor
+                </Link>
+              </>
+            )}
           </div>
         </main>
       </div>
